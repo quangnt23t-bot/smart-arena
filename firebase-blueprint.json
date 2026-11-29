@@ -1,0 +1,776 @@
+{
+  "entities": {
+    "AdminEntry": {
+      "title": "AdminEntry",
+      "description": "Trusted administrator marker document.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "grantedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated user account metadata containing PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 256
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "callsign": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "callsign", "createdAt", "updatedAt"]
+    },
+    "UserSubProfile": {
+      "title": "UserSubProfile",
+      "description": "Normalized student profile, teacher profile, and scores/achievements/progress summary stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "profileType": {
+          "type": "string",
+          "enum": ["student", "teacher", "progress"],
+          "maxLength": 24
+        },
+        "payload": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "profileType", "payload", "createdAt", "updatedAt"]
+    },
+    "UserGameSave": {
+      "title": "UserGameSave",
+      "description": "Private NEXUS Tactical Academy progression state stored natively for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "version": {
+          "type": "number"
+        },
+        "activeRole": {
+          "type": "string",
+          "enum": ["student", "teacher"],
+          "maxLength": 16
+        },
+        "player": {
+          "type": "object"
+        },
+        "teacher": {
+          "type": "object"
+        },
+        "classes": {
+          "type": "array"
+        },
+        "students": {
+          "type": "array"
+        },
+        "customSubjects": {
+          "type": "array"
+        },
+        "questionBank": {
+          "type": "array"
+        },
+        "periodicAssessments": {
+          "type": "array"
+        },
+        "examSubmissions": {
+          "type": "array"
+        },
+        "operations": {
+          "type": "array"
+        },
+        "campaigns": {
+          "type": "array"
+        },
+        "modules": {
+          "type": "array"
+        },
+        "lessons": {
+          "type": "array"
+        },
+        "assignments": {
+          "type": "array"
+        },
+        "flashcards": {
+          "type": "array"
+        },
+        "questions": {
+          "type": "array"
+        },
+        "quizReports": {
+          "type": "array"
+        },
+        "trainingPrograms": {
+          "type": "array"
+        },
+        "trainingRecords": {
+          "type": "array"
+        },
+        "activeTrainingExam": {
+          "type": "object"
+        },
+        "simulations": {
+          "type": "array"
+        },
+        "bosses": {
+          "type": "array"
+        },
+        "regions": {
+          "type": "array"
+        },
+        "techNodes": {
+          "type": "array"
+        },
+        "inventory": {
+          "type": "array"
+        },
+        "intelDocs": {
+          "type": "array"
+        },
+        "achievements": {
+          "type": "array"
+        },
+        "records": {
+          "type": "array"
+        },
+        "notifications": {
+          "type": "array"
+        },
+        "settings": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "version", "activeRole", "player", "teacher", "settings", "createdAt", "updatedAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Publicly visible tactical ranking entry without PII.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["public"],
+          "maxLength": 16
+        },
+        "callsign": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "avatar": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768
+        },
+        "rankId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "level": {
+          "type": "number"
+        },
+        "exp": {
+          "type": "number"
+        },
+        "operationsCompleted": {
+          "type": "number"
+        },
+        "trainingMinutes": {
+          "type": "number"
+        },
+        "quizScore": {
+          "type": "number"
+        },
+        "campaignProgress": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "visibility",
+        "callsign",
+        "avatar",
+        "rankId",
+        "classId",
+        "level",
+        "exp",
+        "operationsCompleted",
+        "trainingMinutes",
+        "quizScore",
+        "campaignProgress",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ClassroomRecord": {
+      "title": "ClassroomRecord",
+      "description": "Instructor-managed academy classroom.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "classCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "grade": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "educationLevel": {
+          "type": "string",
+          "enum": ["PRIMARY", "LOWER_SECONDARY", "UPPER_SECONDARY", "UNIVERSITY", "CUSTOM"],
+          "maxLength": 32
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "memberUids": {
+          "type": "array"
+        },
+        "studentIds": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "teacherUid",
+        "teacherName",
+        "classCode",
+        "className",
+        "grade",
+        "educationLevel",
+        "subject",
+        "description",
+        "memberUids",
+        "studentIds",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PeriodicAssessmentRecord": {
+      "title": "PeriodicAssessmentRecord",
+      "description": "Periodic examination scheduled and published by an instructor.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "assessmentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "teacherUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "teacherAvatar": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "moduleId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "educationLevel": {
+          "type": "string",
+          "enum": ["PRIMARY", "LOWER_SECONDARY", "UPPER_SECONDARY", "UNIVERSITY", "CUSTOM"],
+          "maxLength": 32
+        },
+        "grade": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "className": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "examType": {
+          "type": "string",
+          "enum": [
+            "WEEKLY_TEST",
+            "MONTHLY_TEST",
+            "MIDTERM",
+            "FINAL",
+            "SEMESTER_ASSESSMENT",
+            "CUSTOM_PERIODIC_TEST"
+          ],
+          "maxLength": 32
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "startTime": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "endDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "endTime": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "durationMinutes": {
+          "type": "number"
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["EASY", "NORMAL", "HARD", "EXPERT", "ELITE"],
+          "maxLength": 16
+        },
+        "passingScore": {
+          "type": "number"
+        },
+        "attemptLimit": {
+          "type": "number"
+        },
+        "allowEarlyOrLate": {
+          "type": "boolean"
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "instructions": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "questions": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "assessmentId",
+        "teacherUid",
+        "teacherName",
+        "teacherAvatar",
+        "name",
+        "subject",
+        "moduleId",
+        "educationLevel",
+        "grade",
+        "classId",
+        "className",
+        "examType",
+        "date",
+        "startTime",
+        "endDate",
+        "endTime",
+        "durationMinutes",
+        "difficulty",
+        "passingScore",
+        "attemptLimit",
+        "allowEarlyOrLate",
+        "published",
+        "instructions",
+        "questions",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ExamSubmissionRecord": {
+      "title": "ExamSubmissionRecord",
+      "description": "Student submission for a periodic assessment.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "assessmentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "assessmentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "classId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "studentUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "studentAvatar": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32768
+        },
+        "submittedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "durationSeconds": {
+          "type": "number"
+        },
+        "answers": {
+          "type": "object"
+        },
+        "evaluations": {
+          "type": "array"
+        },
+        "manualScores": {
+          "type": "object"
+        },
+        "questionFeedback": {
+          "type": "object"
+        },
+        "overallFeedback": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "totalScorePercent": {
+          "type": "number"
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["SUBMITTED", "GRADED"],
+          "maxLength": 16
+        },
+        "gradedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "assessmentId",
+        "assessmentName",
+        "classId",
+        "subject",
+        "studentUid",
+        "teacherUid",
+        "studentId",
+        "studentName",
+        "studentAvatar",
+        "submittedAt",
+        "durationSeconds",
+        "answers",
+        "evaluations",
+        "manualScores",
+        "questionFeedback",
+        "overallFeedback",
+        "totalScorePercent",
+        "passed",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuestionBankRecord": {
+      "title": "QuestionBankRecord",
+      "description": "Instructor private question bank item.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "teacherUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "educationLevel": {
+          "type": "string",
+          "enum": ["PRIMARY", "LOWER_SECONDARY", "UPPER_SECONDARY", "UNIVERSITY", "CUSTOM"],
+          "maxLength": 32
+        },
+        "grade": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["EASY", "NORMAL", "HARD", "EXPERT", "ELITE"],
+          "maxLength": 16
+        },
+        "question": {
+          "type": "object"
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "teacherUid",
+        "educationLevel",
+        "grade",
+        "subject",
+        "topic",
+        "difficulty",
+        "question",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminEntry" },
+      "description": "Trusted administrator registry."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account profiles containing PII (owner/admin only)."
+    },
+    "/users/{userId}/saves/{saveId}": {
+      "schema": { "$ref": "#/entities/UserGameSave" },
+      "description": "Private cloud save slots for each authenticated officer."
+    },
+    "/users/{userId}/profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/UserSubProfile" },
+      "description": "Structured student profile, teacher profile, and progress/scores/achievements records."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public officer ranking metrics (zero PII)."
+    },
+    "/classrooms/{classId}": {
+      "schema": { "$ref": "#/entities/ClassroomRecord" },
+      "description": "Classrooms created and managed by instructors."
+    },
+    "/periodicAssessments/{assessmentId}": {
+      "schema": { "$ref": "#/entities/PeriodicAssessmentRecord" },
+      "description": "Published or draft periodic exams authored by instructors."
+    },
+    "/examSubmissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/ExamSubmissionRecord" },
+      "description": "Student submissions and instructor grading records for periodic exams."
+    },
+    "/questionBank/{questionId}": {
+      "schema": { "$ref": "#/entities/QuestionBankRecord" },
+      "description": "Private instructor question bank entries."
+    }
+  }
+}

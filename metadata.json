@@ -1,0 +1,6 @@
+{
+  "name": "ACADEMIA – Học Viện Tri Thức",
+  "description": "Game RPG học tập giả tưởng nơi kiến thức trở thành sức mạnh chiến đấu qua hệ thống nhiệm vụ, bản đồ thế giới, đấu trường tri thức và tiến trình nhân vật.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
